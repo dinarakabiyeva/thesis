@@ -9,7 +9,7 @@ Part of the Master's thesis *A Neuro-Symbolic Approach to the Representation and
 | Status | Under development (v0.1.0, draft) |
 | Author | Dinara Kabiyeva |
 | Supervisors | Prof. Aldo Gangemi; Anna Sofia (co-supervisor) |
-| Licence | Data and ontology: CC BY 4.0 · Code: MIT (to confirm) |
+| Licence | Data and ontology: CC BY 4.0 |
 | DOI | To be assigned on Zenodo |
 
 ## Repository structure
