@@ -1,0 +1,13 @@
+id,garment,title,author,year,source_type,language,url,licence,data_model,status,notes
+S01,saukele;kimeshek;shapan,Kazakh clothing,Wikipedia contributors,,encyclopedia,en,https://en.wikipedia.org/wiki/Kazakh_clothing,CC BY-SA 4.0,free text + infobox,used in sample KG,Good overview; follow its references
+S02,kimeshek,Kimeshek,Wikipedia contributors,,encyclopedia,en,https://en.wikipedia.org/wiki/Kimeshek,CC BY-SA 4.0,free text,used in sample KG,Red vs white kimeshek in Karakalpakstan; no Wikidata link on page
+S03,saukele;shapan,Traditional clothing,Embassy of Kazakhstan in Hungary,,official web,en,https://www.gov.kz/memleket/entities/mfa-budapest/press/article/details/73574?lang=en,to check,free text,used in sample KG,Saukele = most expensive part of bride's outfit
+S04,general,Kazakh National Suit (album),A. Galimbayeva,1958,scholarly album (images),ru,,to check,illustrations,to find,Cited in e-history.kz PDFs; historical images
+S05,general,Kazakh traditional clothes (PDF),e-history.kz,,national digital history portal,en,https://e-history.kz/storage/upload/library_en_files/iblock/04b/04b3be1ba52ec153dac8447b8df47b24.pdf,to check,free text,to read,Men's costume terminology
+S06,kimeshek;general,Kazakh women's headdresses (PDF),e-history.kz,,national digital history portal,en,https://e-history.kz/storage/upload/library_en_files/iblock/00f/00ff23175228a2a6e3b2bca6ed2d1fd3.pdf,to check,free text + images,to read,Includes kimeshek
+S07,shapan,Shapan (the dressing gown),National Digital History of Kazakhstan,2014,national digital history portal,en,,to check,free text,to find,Cited by Wikipedia
+S08,general,Kazakh Traditional Clothing: Past and Present,The Astana Times,2016,news,en,,to check,free text,to find,Cited by Wikipedia
+S09,kimeshek,Silk and Cotton: Textiles from the Central Asia that Was,Susan Meller,2018,scholarly book,en,,copyright,free text + images,to find,ISBN 9781683355571
+S10,kimeshek;general,Place of National Women's Clothing Fashion Designs in the Formation of Kazakhstan's Image,T. Gabitov; D. Zhanabaeva,,scholarly article,en,,to check,free text,to find,Al-Farabi Kazakh National University
+S11,saukele,Saukele exhibit,Kunstkamera (St Petersburg),,museum,ru,,to check,museum record,to find,Cited by Wikipedia
+S12,general,Kazakhstan: Coming of Age,M. Fergus; J. Jandosova,2003,book,en,,copyright,free text,to find,Cited by Wikipedia

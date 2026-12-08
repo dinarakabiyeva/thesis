@@ -1,0 +1,26 @@
+# Wikidata coverage check for Kazakh traditional clothing.
+# Run at https://query.wikidata.org/ (paste, then click Run).
+# For each term, it shows the matching item, its labels in KZ/RU/EN,
+# English description, "instance of", image, and number of statements.
+# Few or no results = a gap that motivates the resource.
+
+SELECT ?term ?item ?kk ?ru ?en ?descEn ?instanceOfLabel ?image ?statements WHERE {
+  VALUES ?term {
+    "сәукеле"@kk "саукеле"@ru "saukele"@en
+    "кимешек"@kk "кимешек"@ru "kimeshek"@en
+    "шапан"@kk "чапан"@ru "chapan"@en
+    "камзол"@kk "камзол"@ru "kamzol"@en
+    "тақия"@kk "тюбетейка"@ru
+    "бөрік"@kk "тымақ"@kk "кебісе"@kk
+  }
+  ?item rdfs:label|skos:altLabel ?term .
+  OPTIONAL { ?item rdfs:label ?kk FILTER(LANG(?kk) = "kk") }
+  OPTIONAL { ?item rdfs:label ?ru FILTER(LANG(?ru) = "ru") }
+  OPTIONAL { ?item rdfs:label ?en FILTER(LANG(?en) = "en") }
+  OPTIONAL { ?item schema:description ?descEn FILTER(LANG(?descEn) = "en") }
+  OPTIONAL { ?item wdt:P31 ?instanceOf .
+             ?instanceOf rdfs:label ?instanceOfLabel FILTER(LANG(?instanceOfLabel) = "en") }
+  OPTIONAL { ?item wdt:P18 ?image }
+  OPTIONAL { ?item wikibase:statements ?statements }
+}
+ORDER BY ?term
