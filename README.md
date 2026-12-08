@@ -34,8 +34,8 @@ scripts/check.py                 Loads everything and runs the example queries
 ## Run
 
 ```bash
-pip install rdflib
-python scripts/check.py
+pip3 install rdflib
+python3 scripts/check.py
 ```
 
 ## How to cite
