@@ -4,6 +4,7 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix dct:  <http://purl.org/dc/terms/> .
+@prefix wd:   <http://www.wikidata.org/entity/> .
 
 # ---------------------------------------------------------------------------
 # SAMPLE DATA (v0.1) - only to test the ontology and the queries.
@@ -24,6 +25,7 @@ kz:saukele a kzc:GarmentType ;
     kzc:madeOf kz:pearl , kz:coral , kz:silver ;
     kzc:hasPart kz:zhaktau ;
     kzc:followedBy kz:kimeshek ;
+    skos:closeMatch wd:Q4409115 ;
     kzc:supportedBy src:wp_kazakh_clothing , src:govkz_traditional_clothing .
 
 kz:kimeshek a kzc:GarmentType ;
@@ -32,11 +34,13 @@ kz:kimeshek a kzc:GarmentType ;
     kzc:wornBy kz:married_woman_after_first_child ;
     kzc:associatedWithRegion kz:kazakhstan , kz:karakalpakstan , kz:kyrgyzstan ;
     kzc:datedTo kz:until_1930s ;
+    skos:closeMatch wd:Q12549225 ;
     kzc:supportedBy src:wp_kazakh_clothing , src:wp_kimeshek .
 
 kz:shapan a kzc:GarmentType ;
     skos:prefLabel "шапан"@kk , "чапан"@ru , "shapan"@en ;
     skos:altLabel "chapan"@en ;
+    skos:closeMatch wd:Q2218510 ;
     kzc:plainExplanation "A long, loose robe worn by both men and women."@en ;
     kzc:wornBy kz:men , kz:women ;
     kzc:madeOf kz:velvet ;

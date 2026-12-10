@@ -9,7 +9,7 @@ Part of the Master's thesis *A Neuro-Symbolic Approach to the Representation and
 | Status | Under development (v0.1.0, draft) |
 | Author | Dinara Kabiyeva |
 | Supervisors | Prof. Aldo Gangemi; Anna Sofia (co-supervisor) |
-| Licence | Data and ontology: CC BY 4.0 |
+| Licence | Data and ontology: CC BY 4.0 · Code: MIT (to confirm) |
 | DOI | To be assigned on Zenodo |
 
 ## Repository structure
@@ -18,10 +18,12 @@ Part of the Master's thesis *A Neuro-Symbolic Approach to the Representation and
 ontology/kzc.ttl                 Ontology (OWL, Turtle)
 kg/sample.ttl                    Sample knowledge graph (test data, to be replaced)
 data/sources.csv                 Source survey: one row per source
+data/wikidata_coverage.md        What Wikidata has on Kazakh garments (and what it lacks)
 queries/competency_questions.md  What the KG must be able to answer
 queries/cq_examples.rq           Example SPARQL queries over the KG
 queries/wikidata_coverage.rq     Query to check Kazakh garments on Wikidata
 scripts/check.py                 Loads everything and runs the example queries
+scripts/wikidata_coverage.py     Searches Wikidata for the garment terms in KZ/RU/EN
 ```
 
 ## Key modelling choices
@@ -34,8 +36,8 @@ scripts/check.py                 Loads everything and runs the example queries
 ## Run
 
 ```bash
-pip3 install rdflib
-python3 scripts/check.py
+pip install rdflib
+python scripts/check.py
 ```
 
 ## How to cite
@@ -45,4 +47,3 @@ Kabiyeva, D. (2027). *Kazakh Traditional Clothing Knowledge Graph* (Version 0.1.
 ## Contact
 
 Dinara Kabiyeva – open an issue in this repository.
-# thesis
