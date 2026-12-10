@@ -1,0 +1,222 @@
+@prefix kzc:  <https://w3id.org/kzc/ontology#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct:  <http://purl.org/dc/terms/> .
+@prefix crm:  <http://www.cidoc-crm.org/cidoc-crm/> .
+
+# ---------------------------------------------------------------------------
+# Kazakh Clothing Ontology (KZC) - version 0.1 (draft)
+# Namespace is a placeholder: register a permanent w3id.org IRI before release.
+# ---------------------------------------------------------------------------
+
+<https://w3id.org/kzc/ontology> a owl:Ontology ;
+    dct:title "Kazakh Traditional Clothing Ontology"@en ,
+              "Қазақтың дәстүрлі киімі онтологиясы"@kk ,
+              "Онтология казахской традиционной одежды"@ru ;
+    dct:description "Draft ontology for representing traditional clothing as cultural heritage, with Kazakh clothing as the case study. Symbolic meanings are modelled as interpretations with a source and a degree of certainty."@en ;
+    dct:creator "Dinara Kabiyeva" ;
+    owl:versionInfo "0.2.0" ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> .
+
+# ===========================================================================
+# 1. Garments: types vs. physical objects
+#    kzc:GarmentType = a kind of garment (e.g. "saukele" as a concept)
+#    kzc:Garment     = a concrete object (e.g. a saukele in a museum)
+# ===========================================================================
+
+kzc:GarmentType a owl:Class ;
+    rdfs:subClassOf skos:Concept ;
+    rdfs:label "Garment type"@en , "Киім түрі"@kk , "Тип одежды"@ru ;
+    rdfs:comment "A kind of garment, such as the saukele or the shapan, as a concept independent of any single object."@en .
+
+kzc:Garment a owl:Class ;
+    rdfs:subClassOf crm:E22_Human-Made_Object ;
+    rdfs:label "Garment"@en , "Киім"@kk , "Предмет одежды"@ru ;
+    rdfs:comment "A concrete garment, e.g. an object held in a museum collection."@en .
+
+kzc:GarmentPart a owl:Class ;
+    rdfs:subClassOf skos:Concept ;
+    rdfs:label "Garment part"@en , "Киім бөлігі"@kk , "Часть одежды"@ru ;
+    rdfs:comment "A named component of a garment type, e.g. the side pendants (zhaktau) of the saukele."@en .
+
+kzc:Ornament a owl:Class ;
+    rdfs:subClassOf skos:Concept ;
+    rdfs:label "Ornament or motif"@en , "Ою-өрнек"@kk , "Орнамент"@ru ;
+    rdfs:comment "A decorative motif or element, e.g. the ram's horn motif (qoshqar muiz) or owl feathers (uki)."@en .
+
+kzc:Material a owl:Class ;
+    rdfs:subClassOf skos:Concept ;
+    rdfs:label "Material"@en , "Материал"@kk , "Материал"@ru .
+
+kzc:Colour a owl:Class ;
+    rdfs:subClassOf skos:Concept ;
+    rdfs:label "Colour"@en , "Түс"@kk , "Цвет"@ru ;
+    rdfs:comment "A colour of a garment; colours often carry meaning (e.g. white kimeshek, red kimeshek)."@en .
+
+kzc:Technique a owl:Class ;
+    rdfs:subClassOf skos:Concept ;
+    rdfs:label "Technique"@en , "Әдіс"@kk , "Техника"@ru ;
+    rdfs:comment "A production technique, e.g. embroidery, appliqué, metalwork."@en .
+
+kzc:Occasion a owl:Class ;
+    rdfs:subClassOf skos:Concept ;
+    rdfs:label "Occasion"@en , "Жағдай, рәсім"@kk , "Повод, обряд"@ru ;
+    rdfs:comment "An event or ritual in which a garment is worn, e.g. a wedding."@en .
+
+kzc:Period a owl:Class ;
+    rdfs:subClassOf crm:E52_Time-Span ;
+    rdfs:label "Period"@en , "Кезең"@kk , "Период"@ru .
+
+kzc:Region a owl:Class ;
+    rdfs:subClassOf crm:E53_Place ;
+    rdfs:label "Region"@en , "Өңір"@kk , "Регион"@ru .
+
+kzc:WearerCategory a owl:Class ;
+    rdfs:subClassOf skos:Concept ;
+    rdfs:label "Wearer category"@en , "Киетін адам санаты"@kk , "Категория носителя"@ru ;
+    rdfs:comment "Who wears a garment type, by gender, age and social status, e.g. 'bride', 'married woman after first child'."@en .
+
+kzc:Source a owl:Class ;
+    rdfs:subClassOf crm:E31_Document ;
+    rdfs:label "Source"@en , "Дереккөз"@kk , "Источник"@ru ;
+    rdfs:comment "A text, catalogue record, image or web page that supports a statement."@en .
+
+# ===========================================================================
+# 2. Symbolic meaning as interpretation (handles possible / contested meanings)
+#    An Interpretation links an element (garment type, part, ornament, colour,
+#    material) to a SymbolicMeaning, states how certain it is, and cites a source.
+# ===========================================================================
+
+kzc:SymbolicMeaning a owl:Class ;
+    rdfs:subClassOf skos:Concept ;
+    rdfs:label "Symbolic meaning"@en , "Символдық мағына"@kk , "Символическое значение"@ru ;
+    rdfs:comment "A cultural meaning, e.g. protection from the evil eye, purity, transition to married life."@en .
+
+kzc:Interpretation a owl:Class ;
+    rdfs:subClassOf crm:E13_Attribute_Assignment ;
+    rdfs:label "Interpretation"@en , "Түсіндірме"@kk , "Интерпретация"@ru ;
+    rdfs:comment "A claim, made in a source, that an element carries a symbolic meaning. Allows several, even conflicting, meanings for one element."@en .
+
+kzc:CertaintyLevel a owl:Class ;
+    rdfs:subClassOf skos:Concept ;
+    rdfs:label "Certainty level"@en , "Сенімділік деңгейі"@kk , "Степень достоверности"@ru .
+
+kzc:attested a kzc:CertaintyLevel ;
+    rdfs:label "attested"@en , "расталған"@kk , "подтверждено"@ru ;
+    skos:definition "Stated by at least one scholarly or museum source."@en .
+
+kzc:possible a kzc:CertaintyLevel ;
+    rdfs:label "possible"@en , "ықтимал"@kk , "возможно"@ru ;
+    skos:definition "Proposed in sources as a possible reading, or only in popular sources."@en .
+
+kzc:contested a kzc:CertaintyLevel ;
+    rdfs:label "contested"@en , "даулы"@kk , "спорно"@ru ;
+    skos:definition "Sources disagree about this meaning."@en .
+
+kzc:SourcedStatement a owl:Class ;
+    rdfs:subClassOf rdf:Statement ;
+    rdfs:label "Sourced statement"@en , "Дереккөзі бар тұжырым"@kk , "Утверждение с источником"@ru ;
+    rdfs:comment "Records which source supports a single fact (e.g. saukele madeOf coral), so that sources can be counted and compared per fact."@en .
+
+# ===========================================================================
+# 3. Object properties
+# ===========================================================================
+
+kzc:hasType a owl:ObjectProperty ;
+    rdfs:domain kzc:Garment ; rdfs:range kzc:GarmentType ;
+    rdfs:label "has type"@en , "түрі"@kk , "имеет тип"@ru .
+
+kzc:hasPart a owl:ObjectProperty ;
+    rdfs:domain kzc:GarmentType ; rdfs:range kzc:GarmentPart ;
+    rdfs:label "has part"@en , "бөлігі бар"@kk , "имеет часть"@ru .
+
+kzc:hasOrnament a owl:ObjectProperty ;
+    rdfs:range kzc:Ornament ;
+    rdfs:label "has ornament"@en , "өрнегі бар"@kk , "имеет орнамент"@ru .
+
+kzc:madeOf a owl:ObjectProperty ;
+    rdfs:range kzc:Material ;
+    rdfs:label "made of"@en , "жасалған материалы"@kk , "изготовлен из"@ru .
+
+kzc:hasColour a owl:ObjectProperty ;
+    rdfs:range kzc:Colour ;
+    rdfs:label "has colour"@en , "түсі"@kk , "цвет"@ru .
+
+kzc:usesTechnique a owl:ObjectProperty ;
+    rdfs:range kzc:Technique ;
+    rdfs:label "uses technique"@en , "әдісі"@kk , "техника"@ru .
+
+kzc:wornAt a owl:ObjectProperty ;
+    rdfs:range kzc:Occasion ;
+    rdfs:label "worn at"@en , "киілетін жағдай"@kk , "надевается на"@ru .
+
+kzc:wornBy a owl:ObjectProperty ;
+    rdfs:range kzc:WearerCategory ;
+    rdfs:label "worn by"@en , "киетін адам"@kk , "носит"@ru .
+
+kzc:associatedWithRegion a owl:ObjectProperty ;
+    rdfs:range kzc:Region ;
+    rdfs:label "associated with region"@en , "өңірге тән"@kk , "связан с регионом"@ru .
+
+kzc:datedTo a owl:ObjectProperty ;
+    rdfs:range kzc:Period ;
+    rdfs:label "dated to"@en , "кезеңі"@kk , "датируется"@ru .
+
+kzc:followedBy a owl:ObjectProperty ;
+    rdfs:domain kzc:GarmentType ; rdfs:range kzc:GarmentType ;
+    rdfs:label "followed by (in the life course)"@en , "кейін киіледі"@kk , "сменяется"@ru ;
+    rdfs:comment "Life-course sequence between garment types, e.g. saukele (bride) followed by kimeshek (married woman)."@en .
+
+kzc:interprets a owl:ObjectProperty ;
+    rdfs:domain kzc:Interpretation ;
+    rdfs:label "interprets"@en , "түсіндіреді"@kk , "интерпретирует"@ru ;
+    rdfs:comment "The element being interpreted: a garment type, part, ornament, material or colour."@en .
+
+kzc:assignsMeaning a owl:ObjectProperty ;
+    rdfs:domain kzc:Interpretation ; rdfs:range kzc:SymbolicMeaning ;
+    rdfs:label "assigns meaning"@en , "мағына береді"@kk , "приписывает значение"@ru .
+
+kzc:hasCertainty a owl:ObjectProperty ;
+    rdfs:domain kzc:Interpretation ; rdfs:range kzc:CertaintyLevel ;
+    rdfs:label "has certainty"@en , "сенімділігі"@kk , "достоверность"@ru .
+
+kzc:supportedBy a owl:ObjectProperty ;
+    rdfs:range kzc:Source ;
+    rdfs:label "supported by"@en , "дереккөзі"@kk , "подтверждается источником"@ru .
+
+kzc:validInPeriod a owl:ObjectProperty ;
+    rdfs:range kzc:Period ;
+    rdfs:label "valid in period"@en , "кезеңде жарамды"@kk , "действует в период"@ru ;
+    rdfs:comment "Lets meanings change over time (continuity and change)."@en .
+
+kzc:aboutGarment a owl:ObjectProperty ;
+    rdfs:domain kzc:Interpretation ; rdfs:range kzc:GarmentType ;
+    rdfs:label "about garment"@en , "киімге қатысты"@kk , "относится к одежде"@ru ;
+    rdfs:comment "The garment type an interpretation belongs to, when the interpreted element is a part, colour or ornament."@en .
+
+# ===========================================================================
+# 4. Datatype properties
+# ===========================================================================
+
+kzc:quote a owl:DatatypeProperty ;
+    rdfs:label "quote or page"@en , "дәйексөз немесе бет"@kk , "цитата или страница"@ru ;
+    rdfs:comment "Short quote or page reference in the source that supports a statement."@en .
+
+kzc:plainExplanation a owl:DatatypeProperty ;
+    rdfs:label "plain-language explanation"@en , "қарапайым түсіндірме"@kk , "простое объяснение"@ru ;
+    rdfs:comment "Short explanation for non-experts, per language, for concepts without a direct translation."@en .
+
+kzc:translationNote a owl:DatatypeProperty ;
+    rdfs:label "translation note"@en , "аударма туралы ескерту"@kk , "примечание о переводе"@ru ;
+    rdfs:comment "Why a term is hard to translate and what is lost in translation."@en .
+
+kzc:sourceType a owl:DatatypeProperty ;
+    rdfs:domain kzc:Source ;
+    rdfs:label "source type"@en ;
+    rdfs:comment "e.g. scholarly, museum record, encyclopedia, popular web, image."@en .
+
+# Labels: rdfs:label / skos:prefLabel / skos:altLabel with @kk @ru @en tags.
+# Links to Wikidata and Getty AAT: skos:exactMatch / skos:closeMatch.
